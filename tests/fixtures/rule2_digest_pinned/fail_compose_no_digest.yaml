@@ -1,0 +1,8 @@
+version: "3.9"
+services:
+  app:
+    image: myapp:latest
+    user: "1001"
+    read_only: true
+    cap_drop:
+      - ALL

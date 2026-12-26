@@ -1,0 +1,14 @@
+- id: secfloor-lint
+  name: secfloor-lint security floor
+  description: >
+    Enforce the container/IaC security floor: non-root, digest-pinned images,
+    dropped capabilities, read-only rootfs, restricted PSS, default-deny
+    NetworkPolicy, and no baked secrets.
+  language: python
+  entry: secfloor-lint
+  # The whole tree is linted on every commit: the NetworkPolicy rule needs every
+  # manifest, and a change to any file, or a deletion, can change the result.
+  # Add paths to args to narrow the scan.
+  always_run: true
+  pass_filenames: false
+  args: ["--output", "text"]
